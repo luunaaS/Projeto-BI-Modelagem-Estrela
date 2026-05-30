@@ -1,75 +1,131 @@
-# Dashboard de Inteligência de Negócios - Comercial Insight Ltda.
+# Dashboard de Inteligência de Negócios — Comercial Insight Ltda.
 
 ## Visão Geral
 
-Dashboard interativo desenvolvido em Python com Dash/Plotly para análise de vendas da Comercial Insight Ltda. referente ao ano de 2024. O dashboard apresenta análises descritivas e analíticas baseadas no Relatório Final de Inteligência de Negócios.
+Projeto completo de Business Intelligence contendo:
 
-## Tecnologias Utilizadas
+1. **Dashboard Interativo** (`app.py`) — Painel analítico com 5 abas e +20 visualizações
+2. **Modelo Estrela** (`modelo_estrela.py`) — Implementação do Star Schema em Python (OOP)
+3. **Diagrama do Modelo** (`modelo_estrela_diagrama.png`) — Representação visual do DW
+4. **Tabelas Dimensionais** (`dim_*.csv`) — Dimensões exportadas em CSV
+5. **Tabela Fato** (`fato_vendas.csv`) — Fato de vendas exportada em CSV
 
-| Tecnologia | Versão | Finalidade |
-|---|---|---|
-| Python | 3.11 | Linguagem principal |
-| Dash | 4.1 | Framework de dashboard |
-| Plotly | 6.7 | Visualizações interativas |
-| Dash Bootstrap Components | 2.0 | Layout responsivo |
-| Pandas | - | Manipulação de dados |
-| SciPy | - | Análises estatísticas |
-| NumPy | - | Computação numérica |
+---
 
-## Paleta de Cores
+## Estrutura do Projeto
 
-A cor principal da paleta é **#1D2362** (azul escuro profissional), complementada por:
+```
+dashboard_bi_final/
+├── app.py                          ← Dashboard interativo (Dash/Plotly)
+├── modelo_estrela.py               ← Modelo Estrela em Python (OOP)
+├── modelo_estrela.d2               ← Código-fonte do diagrama
+├── modelo_estrela_diagrama.png     ← Diagrama visual do Star Schema
+├── data.csv                        ← Base Gold (fonte de dados)
+├── fato_vendas.csv                 ← Tabela Fato exportada
+├── dim_tempo.csv                   ← Dimensão Tempo
+├── dim_cliente.csv                 ← Dimensão Cliente
+├── dim_produto.csv                 ← Dimensão Produto
+├── dim_regiao.csv                  ← Dimensão Região
+├── dim_vendedor.csv                ← Dimensão Vendedor
+├── dim_canal.csv                   ← Dimensão Canal
+├── requirements.txt                ← Dependências Python
+└── README.md                       ← Este arquivo
+```
 
-- **#4ECDC4** - Verde-água (destaques positivos)
-- **#FF6B6B** - Vermelho coral (alertas)
-- **#FFE66D** - Amarelo (avisos)
-- **#2ECC71** - Verde (sucesso)
-- **#4A5BC7** - Azul médio (elementos secundários)
-
-## Estrutura do Dashboard
-
-O dashboard é organizado em 5 abas principais:
-
-### 1. Visão Geral
-Apresenta os KPIs principais (Receita, Lucro, Margem, Taxa de Atraso, Ticket Médio, Meta Atingida), evolução mensal da receita, distribuição por região, receita e lucro por produto, análise por canal de venda, tipo de cliente e painel de insights principais.
-
-### 2. Análise Regional
-Detalha a performance por região com taxa de atraso, sazonalidade trimestral, dependência de marcas, receita por canal e região, matriz de decisão regional (margem vs atraso), distribuição da margem (boxplot) e tabela resumo.
-
-### 3. Análise de Produtos
-Avalia o portfólio com receita e lucro por produto, correlação entre desconto e margem por produto, taxa de atraso logístico, radar de performance comparativa e tabela analítica.
-
-### 4. Análise Analítica
-Aprofunda o impacto do desconto na margem de lucro com scatter plot por região, correlação de Pearson, regressão linear regional, resultados estatísticos (ANOVA), simulação de cenário (Centro-Oeste) e taxa de prejuízo por faixa de desconto.
-
-### 5. Vendedores & Canais
-Apresenta ranking dos top vendedores por lucro, distribuição por canal, receita por canal e região, percentual de meta atingida e análise por segmento e faixa de renda.
+---
 
 ## Como Executar
 
-```bash
-# Instalar dependências
-pip install dash dash-bootstrap-components plotly pandas numpy scipy statsmodels
+### Pré-requisitos
 
-# Executar o dashboard
-cd dashboard
+- Python 3.10 ou superior
+- pip (gerenciador de pacotes)
+
+### Instalação
+
+```bash
+python -m venv venv
+venv\Scripts\activate        # Windows
+# source venv/bin/activate   # Mac/Linux
+pip install -r requirements.txt
+```
+
+### Rodar o Dashboard
+
+```bash
 python app.py
 ```
 
-O dashboard estará disponível em `http://localhost:8050`.
+Acesse: **http://127.0.0.1:8050**
 
-## Requisitos
+### Rodar o Modelo Estrela (independente)
+
+```bash
+python modelo_estrela.py
+```
+
+Exibe o schema completo, exemplos de consultas OLAP e exporta os CSVs.
+
+---
+
+## Modelo Estrela (Star Schema)
 
 ```
-dash>=4.0
-dash-bootstrap-components>=2.0
-plotly>=6.0
-pandas>=2.0
-numpy>=1.24
-scipy>=1.10
-statsmodels>=0.14
+         dim_tempo (338) ──┐
+        dim_cliente (199) ──┤
+        dim_produto  (32) ──┼──▶ fato_vendas (1.000 registros)
+         dim_regiao  (10) ──┤
+       dim_vendedor  (20) ──┤
+          dim_canal   (2) ──┘
 ```
+
+| Tabela | Tipo | Registros | Chave |
+|--------|------|-----------|-------|
+| fato_vendas | Fato | 1.000 | id_venda |
+| dim_tempo | Dimensão | 338 | id_tempo |
+| dim_cliente | Dimensão | 199 | id_cliente |
+| dim_produto | Dimensão | 32 | id_produto |
+| dim_regiao | Dimensão | 10 | id_regiao |
+| dim_vendedor | Dimensão | 20 | id_vendedor |
+| dim_canal | Dimensão | 2 | id_canal |
+
+---
+
+## Dashboard — Abas
+
+| Aba | Conteúdo |
+|-----|----------|
+| Visão Geral | KPIs, evolução mensal, receita por região/produto/canal |
+| Análise Regional | Taxa de atraso, sazonalidade, matriz de decisão |
+| Análise de Produtos | Receita/lucro, correlação desconto-margem, radar |
+| Análise Analítica | Pearson, Regressão, ANOVA, simulação Centro-Oeste |
+| Vendedores & Canais | Ranking, meta atingida, segmento, faixa de renda |
+
+---
+
+## Tecnologias
+
+- **Python 3.11** — Linguagem principal
+- **Dash + Plotly** — Framework de dashboard interativo
+- **Pandas + NumPy** — Manipulação e análise de dados
+- **SciPy** — Testes estatísticos (Pearson, ANOVA, Regressão)
+- **Dash Bootstrap Components** — UI responsiva
+
+---
+
+## Paleta de Cores
+
+| Cor | Hex | Uso |
+|-----|-----|-----|
+| Primary | #1D2362 | Cor principal, header, fundo |
+| Secondary | #4ECDC4 | Destaques positivos |
+| Accent | #FF6B6B | Alertas, destaques negativos |
+| Warning | #FFE66D | Atenção |
+| Success | #2ECC71 | Indicadores positivos |
+| Danger | #E74C3C | Indicadores críticos |
+
+---
 
 ## Fonte dos Dados
 
-Base de Dados Consolidada: `analise_vendas_gold.csv` (999 registros de vendas do ano 2024).
+Base de Dados Consolidada: `data.csv` (analise_vendas_gold.csv — 1.000 registros de vendas do ano 2024).

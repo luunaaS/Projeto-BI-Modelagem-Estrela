@@ -1,0 +1,125 @@
+direction: right
+
+title: |md
+  # Modelo Estrela — Comercial Insight Ltda.
+  ## Data Warehouse: Análise de Vendas 2024
+|
+
+# Tabela Fato (centro)
+fato_vendas: {
+  label: "⭐ FATO_VENDAS"
+  shape: sql_table
+  id_venda: "PK | INT" {constraint: primary_key}
+  id_tempo: "FK | INT" {constraint: foreign_key}
+  id_cliente: "FK | INT" {constraint: foreign_key}
+  id_produto: "FK | INT" {constraint: foreign_key}
+  id_regiao: "FK | INT" {constraint: foreign_key}
+  id_vendedor: "FK | INT" {constraint: foreign_key}
+  id_canal: "FK | INT" {constraint: foreign_key}
+  quantidade: "INT"
+  receita_bruta: "DECIMAL"
+  receita: "DECIMAL"
+  valor_desconto: "DECIMAL"
+  desconto: "DECIMAL"
+  custo_unitario: "DECIMAL"
+  custo_total: "DECIMAL"
+  lucro: "DECIMAL"
+  margem_lucro: "DECIMAL"
+  meta_venda: "DECIMAL"
+  atingiu_meta: "VARCHAR"
+  percentual_atingimento_meta: "DECIMAL"
+  prazo_entrega_dias: "INT"
+  status_entrega: "VARCHAR"
+  style: {
+    fill: "#1D2362"
+    font-color: "#FFFFFF"
+  }
+}
+
+# Dimensões (pontas da estrela)
+dim_tempo: {
+  label: "📅 DIM_TEMPO"
+  shape: sql_table
+  id_tempo: "PK | INT" {constraint: primary_key}
+  data: "DATE"
+  ano: "INT"
+  mes: "INT"
+  trimestre: "INT"
+  mes_nome: "VARCHAR"
+  style: {
+    fill: "#4ECDC4"
+    font-color: "#000000"
+  }
+}
+
+dim_cliente: {
+  label: "👤 DIM_CLIENTE"
+  shape: sql_table
+  id_cliente: "PK | INT" {constraint: primary_key}
+  cliente: "VARCHAR"
+  tipo_cliente: "VARCHAR"
+  tempo_relacionamento_meses: "INT"
+  faixa_renda: "VARCHAR"
+  segmento: "VARCHAR"
+  style: {
+    fill: "#4A5BC7"
+    font-color: "#FFFFFF"
+  }
+}
+
+dim_produto: {
+  label: "📦 DIM_PRODUTO"
+  shape: sql_table
+  id_produto: "PK | INT" {constraint: primary_key}
+  produto: "VARCHAR"
+  categoria: "VARCHAR"
+  marca: "VARCHAR"
+  linha_produto: "VARCHAR"
+  preco_unitario: "DECIMAL"
+  style: {
+    fill: "#FF6B6B"
+    font-color: "#FFFFFF"
+  }
+}
+
+dim_regiao: {
+  label: "🌎 DIM_REGIAO"
+  shape: sql_table
+  id_regiao: "PK | INT" {constraint: primary_key}
+  regiao: "VARCHAR"
+  cidade: "VARCHAR"
+  style: {
+    fill: "#FFE66D"
+    font-color: "#000000"
+  }
+}
+
+dim_vendedor: {
+  label: "🧑‍💼 DIM_VENDEDOR"
+  shape: sql_table
+  id_vendedor: "PK | INT" {constraint: primary_key}
+  vendedor: "VARCHAR"
+  style: {
+    fill: "#9B59B6"
+    font-color: "#FFFFFF"
+  }
+}
+
+dim_canal: {
+  label: "🛒 DIM_CANAL"
+  shape: sql_table
+  id_canal: "PK | INT" {constraint: primary_key}
+  canal_venda: "VARCHAR"
+  style: {
+    fill: "#2ECC71"
+    font-color: "#000000"
+  }
+}
+
+# Relacionamentos (FK -> PK)
+fato_vendas.id_tempo -> dim_tempo.id_tempo: "1:N"
+fato_vendas.id_cliente -> dim_cliente.id_cliente: "1:N"
+fato_vendas.id_produto -> dim_produto.id_produto: "1:N"
+fato_vendas.id_regiao -> dim_regiao.id_regiao: "1:N"
+fato_vendas.id_vendedor -> dim_vendedor.id_vendedor: "1:N"
+fato_vendas.id_canal -> dim_canal.id_canal: "1:N"
