@@ -160,14 +160,14 @@ PRIMARY_LIGHT = '#2E3A8C'
 PRIMARY_LIGHTER = '#4A5BC7'
 SECONDARY = '#4ECDC4'
 ACCENT = '#FF6B6B'
-WARNING = '#FFE66D'
+WARNING = '#D4A017'
 SUCCESS = '#2ECC71'
 DANGER = '#E74C3C'
-BG_DARK = '#0F1535'
-BG_CARD = '#1A1F4E'
-BG_CARD_LIGHT = '#252B6A'
-TEXT_PRIMARY = '#FFFFFF'
-TEXT_SECONDARY = '#A0AEC0'
+BG_DARK = '#FFFFFF'
+BG_CARD = '#F8F9FA'
+BG_CARD_LIGHT = '#E2E8F0'
+TEXT_PRIMARY = '#1D2362'
+TEXT_SECONDARY = '#4A5568'
 TEXT_MUTED = '#718096'
 
 COLOR_PALETTE = [PRIMARY_LIGHTER, SECONDARY, ACCENT, WARNING, SUCCESS, '#9B59B6', '#3498DB', '#E67E22']
@@ -202,7 +202,7 @@ CARD_STYLE = {
     'padding': '20px',
     'marginBottom': '20px',
     'border': f'1px solid {BG_CARD_LIGHT}',
-    'boxShadow': '0 4px 6px rgba(0, 0, 0, 0.3)'
+    'boxShadow': '0 2px 8px rgba(0, 0, 0, 0.08)'
 }
 
 KPI_CARD_STYLE = {
@@ -211,7 +211,7 @@ KPI_CARD_STYLE = {
     'padding': '20px',
     'textAlign': 'center',
     'border': f'1px solid {BG_CARD_LIGHT}',
-    'boxShadow': '0 4px 6px rgba(0, 0, 0, 0.3)',
+    'boxShadow': '0 2px 8px rgba(0, 0, 0, 0.08)',
     'height': '140px',
     'display': 'flex',
     'flexDirection': 'column',
@@ -225,18 +225,18 @@ KPI_CARD_STYLE = {
 def create_chart_layout(title='', height=400):
     return dict(
         title=dict(text=title, font=dict(color=TEXT_PRIMARY, size=14), x=0.5),
-        paper_bgcolor='rgba(0,0,0,0)',
-        plot_bgcolor='rgba(0,0,0,0)',
+        paper_bgcolor='rgba(255,255,255,1)',
+        plot_bgcolor='rgba(255,255,255,1)',
         font=dict(color=TEXT_SECONDARY, size=11),
         height=height,
         margin=dict(l=50, r=30, t=50, b=50),
         legend=dict(
             font=dict(color=TEXT_SECONDARY, size=10),
-            bgcolor='rgba(0,0,0,0)',
-            bordercolor='rgba(255,255,255,0.1)'
+            bgcolor='rgba(255,255,255,1)',
+            bordercolor='rgba(0,0,0,0.1)'
         ),
-        xaxis=dict(gridcolor='rgba(255,255,255,0.05)', zerolinecolor='rgba(255,255,255,0.1)'),
-        yaxis=dict(gridcolor='rgba(255,255,255,0.05)', zerolinecolor='rgba(255,255,255,0.1)')
+        xaxis=dict(gridcolor='rgba(0,0,0,0.07)', zerolinecolor='rgba(0,0,0,0.15)'),
+        yaxis=dict(gridcolor='rgba(0,0,0,0.07)', zerolinecolor='rgba(0,0,0,0.15)')
     )
 
 # ============================================================
@@ -761,10 +761,10 @@ def create_produto_performance_radar():
     fig.update_layout(**create_chart_layout('Performance Comparativa dos Top 4 Produtos', height=400))
     fig.update_layout(
         polar=dict(
-            bgcolor='rgba(0,0,0,0)',
-            radialaxis=dict(visible=True, range=[0, 100], gridcolor='rgba(255,255,255,0.1)', 
+            bgcolor='rgba(255,255,255,1)',
+            radialaxis=dict(visible=True, range=[0, 100], gridcolor='rgba(0,0,0,0.1)', 
                           tickfont=dict(color=TEXT_MUTED, size=9)),
-            angularaxis=dict(gridcolor='rgba(255,255,255,0.1)', tickfont=dict(color=TEXT_SECONDARY, size=10))
+            angularaxis=dict(gridcolor='rgba(0,0,0,0.1)', tickfont=dict(color=TEXT_SECONDARY, size=10))
         )
     )
     return fig
@@ -905,7 +905,7 @@ def create_product_table():
 
 app = dash.Dash(
     __name__,
-    external_stylesheets=[dbc.themes.DARKLY],
+    external_stylesheets=[dbc.themes.BOOTSTRAP],
     meta_tags=[{"name": "viewport", "content": "width=device-width, initial-scale=1"}]
 )
 
@@ -916,16 +916,16 @@ header = html.Div([
     dbc.Row([
         dbc.Col([
             html.H1("Inteligência de Negócios", 
-                    style={'color': TEXT_PRIMARY, 'fontWeight': '700', 'marginBottom': '5px', 'fontSize': '28px'}),
+                    style={'color': '#FFFFFF', 'fontWeight': '700', 'marginBottom': '5px', 'fontSize': '28px'}),
             html.P("Comercial Insight Ltda. | Análise de Vendas 2024 | Modelo Estrela (Star Schema)",
-                   style={'color': TEXT_SECONDARY, 'fontSize': '14px', 'marginBottom': '0'})
+                   style={'color': '#CBD5E0', 'fontSize': '14px', 'marginBottom': '0'})
         ], width=8),
         dbc.Col([
             html.Div([
-                html.Span("Base: ", style={'color': TEXT_MUTED, 'fontSize': '12px'}),
+                html.Span("Base: ", style={'color': '#A0AEC0', 'fontSize': '12px'}),
                 html.Span(f"{total_vendas} vendas", style={'color': SECONDARY, 'fontSize': '12px', 'fontWeight': '600'}),
                 html.Br(),
-                html.Span("Período: ", style={'color': TEXT_MUTED, 'fontSize': '12px'}),
+                html.Span("Período: ", style={'color': '#A0AEC0', 'fontSize': '12px'}),
                 html.Span("Jan - Dez 2024", style={'color': SECONDARY, 'fontSize': '12px', 'fontWeight': '600'}),
             ], style={'textAlign': 'right', 'paddingTop': '10px'})
         ], width=4)
